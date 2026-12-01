@@ -1,0 +1,47 @@
+
+# Configure the Azure provider
+terraform {
+  required_providers {
+    azurerm = {
+      source  = "hashicorp/azurerm"
+      version = "~> 3.0.2"
+    }
+  }
+
+  required_version = ">= 1.1.0"
+  # HCP Terraform configuration
+  # Not currently active because organization setup
+  # was not completed.
+
+  # cloud {
+  #   organization = "<ORG_NAME>"
+  #   workspaces {
+  #     name = "learn-terraform-azure"
+  #   }
+  # }	
+
+}
+
+provider "azurerm" {
+  features {}
+}
+
+# Create a new resource group
+resource "azurerm_resource_group" "rg" {
+  name     = var.resource_group_name
+  location = "eastus"
+
+
+  tags = {
+    Environment = "Terraform Getting Started"
+    Team        = "DevOps"
+  }
+}
+
+# Create a virtual network
+resource "azurerm_virtual_network" "vnet" {
+  name                = "myTFVnet"
+  address_space       = ["10.0.0.0/16"]
+  location            = "eastus"
+  resource_group_name = azurerm_resource_group.rg.name
+}
